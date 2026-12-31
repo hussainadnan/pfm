@@ -23,7 +23,7 @@ jobs:
       - run: npm run build
         env:
           GITHUB_PAGES: 'true'
-          NEXT_PUBLIC_BASE_PATH: '/pwm'
+          NEXT_PUBLIC_BASE_PATH: '/pfm'
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./out
