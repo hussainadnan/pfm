@@ -7,6 +7,7 @@ const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope' })
 const plexMono = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500', '600'], variable: '--font-plex-mono' })
 
 export const metadata: Metadata = {
+  manifest: '/pfm/manifest.webmanifest',
   title: 'PWM - Personal Wealth Management',
   description: 'Personal wealth management: net worth, investments, pension, loans and 20-year projections.',
   generator: 'v0.app',
