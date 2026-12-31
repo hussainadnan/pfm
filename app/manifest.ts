@@ -1,7 +1,11 @@
+
 import type { MetadataRoute } from 'next'
+
+export const dynamic = 'force-static'
 
 export default function manifest(): MetadataRoute.Manifest {
   const base = process.env.NEXT_PUBLIC_BASE_PATH || ''
+
   return {
     name: 'PWM - Personal Wealth Management',
     short_name: 'PWM',
@@ -16,6 +20,3 @@ export default function manifest(): MetadataRoute.Manifest {
     ],
   }
 }
-
-export const dynamic = "force-static";
-import type { MetadataRoute } from 'next'
