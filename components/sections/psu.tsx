@@ -59,8 +59,7 @@ export function PsuSection() {
   const data = useWealth()
   const price = data.psu.currentPrice
   const setPsu = (patch: Partial<typeof data.psu>) => updateData(d => ({ ...d, psu: { ...d.psu, ...patch } }))
-  const mode = data.psu.calculationMode
-  const mult = mode === 'priceThresholds' ? (price > 180000 ? 2 : price > 120000 ? 1 : 0) : multiplier(price)
+  const mult = multiplier(price)
   const shares = Math.floor(200 * mult)
   const perVesting = shares / 3
   const valuation = shares * price
@@ -89,7 +88,6 @@ export function PsuSection() {
       <details>
         <summary className="cursor-pointer select-none py-1 text-sm font-semibold">Show price and grant assumptions</summary>
         <div className="mt-3 flex flex-col gap-3">
-          <div className="grid grid-cols-2 gap-2 rounded-xl bg-muted p-1"><button type="button" onClick={() => setPsu({ calculationMode: 'multiplier' })} className={`h-9 rounded-lg text-xs font-semibold ${mode === 'multiplier' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>Multiplier table</button><button type="button" onClick={() => setPsu({ calculationMode: 'priceThresholds' })} className={`h-9 rounded-lg text-xs font-semibold ${mode === 'priceThresholds' ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground'}`}>₩120k / ₩180k rule</button></div>
           <NumberField label="Share price (₩)" value={price} onChange={v => setPsu({ currentPrice: v ?? 0 })} />
           <div className="grid grid-cols-2 gap-3">
             <Stat label="Base shares" value="200" />
@@ -97,8 +95,7 @@ export function PsuSection() {
             <Stat label="Estimated total shares" value={shares.toLocaleString()} tone="primary" />
             <Stat label="Per vesting portion" value={perVesting.toFixed(2)} />
           </div>
-          <div className="rounded-xl bg-muted p-3 text-xs leading-relaxed text-muted-foreground">{mode === 'multiplier' ? 'The multiplier is based on price appreciation relative to ₩85,345: below +20% = 0×; +20–40% = 0.5×; +40–60% = 1×; +60–80% = 1.3×; +80% to below +100% = 2×. For prices above +100%, this estimate assumes the multiplier remains capped at 2× because no higher tier was supplied.' : 'Threshold interpretation: above ₩120,000 = 200 shares; above ₩180,000 = 400 shares; at or below ₩120,000 = 0 shares.'}</div>
-          <p className="text-xs leading-relaxed text-muted-foreground">The two calculation modes are shown separately because the supplied multiplier table and the ₩120,000 / ₩180,000 examples produce different results for some prices. At the reference price of ₩176,500, the multiplier-table estimate is 400 shares (assuming the 2× cap continues above +100%); the threshold-rule estimate is 200 shares.</p>
+          <div className="rounded-xl bg-muted p-3 text-xs leading-relaxed text-muted-foreground">The multiplier is based on price appreciation relative to ₩85,345: below +20% = 0×; +20–40% = 0.5×; +40–60% = 1×; +60–80% = 1.3×; +80% and above = 2×. The estimate assumes the multiplier remains capped at 2×.</div>
         </div>
       </details>
     </Panel>
