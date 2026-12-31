@@ -1,6 +1,6 @@
 /** @type {import('next').NextConfig} */
 const isGithubPages = process.env.GITHUB_PAGES === 'true'
-const repo = '/pwm'
+const repo = '/pfm'
 const nextConfig = {
   output: 'export',
   trailingSlash: true,
